@@ -74,7 +74,7 @@ chmod +x gleif-mcp-server-darwin-arm64
 
 ### Build from Source
 
-Requires Go 1.25+:
+Requires Go 1.26+:
 
 ```bash
 git clone https://github.com/olgasafonova/gleif-mcp-server.git
@@ -283,7 +283,7 @@ Add to `~/.antigravity/mcp.json`:
 | Tool | Description | Parameters |
 |------|-------------|------------|
 | `get_lei_issuer` | Get details about an LOU | `issuer_id` (required): LOU identifier |
-| `list_lei_issuers` | List all LOUs worldwide | None |
+| `list_lei_issuers` | List LOUs worldwide | `limit` (optional): max issuers, default 100 |
 
 ### Compliance Tools
 
@@ -448,16 +448,20 @@ Example error response:
 gleif-mcp-server/
 ├── main.go                 # Entry point, MCP server setup
 ├── internal/gleif/
-│   ├── client.go          # GLEIF API client with caching & rate limiting
-│   ├── client_test.go     # Client and validation tests
+│   ├── client.go          # GLEIF API client: rate limiting, retries, caching
+│   ├── client_*.go        # API calls by area: lookup, search, relationships, validate
 │   ├── cache.go           # LRU cache with TTL
+│   ├── identifiers.go     # LEI, BIC, ISIN and issuer ID parsing
 │   ├── types.go           # Data structures for API responses
 │   └── errors.go          # Structured error types
 └── tools/
-    ├── definitions.go     # Tool metadata and parameter specs
-    ├── handlers.go        # MCP tool implementations
-    └── handlers_test.go   # Handler tests with mock server
+    ├── definitions.go     # Tool metadata (AllTools): name, title, description, hints
+    ├── args.go            # Typed argument and result structs; the schemas come from these
+    ├── registry.go        # Registers every tool with the server
+    └── handlers.go        # MCP tool implementations
 ```
+
+Tests sit next to the code as `*_test.go`.
 
 ### Technical Details
 
@@ -465,8 +469,8 @@ For developers who want the specifics:
 
 | Setting | Value |
 |---------|-------|
-| Cache duration | 15 minutes |
-| Cache capacity | 1000 entities, 500 searches |
+| Cache duration | LEI records 1 hour, validation results 24 hours, searches 10 minutes, autocomplete 5 minutes |
+| Cache capacity | 10,000 LEI records, 5,000 searches, 2,500 validation results, 2,500 autocomplete results |
 | Rate limit | 50 req/min (GLEIF allows 60) |
 | Retry strategy | 3 attempts with exponential backoff |
 | Connection pool | 100 max idle, 10 per host |

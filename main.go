@@ -127,6 +127,7 @@ The Legal Entity Identifier (LEI) is a 20-character, alpha-numeric code that uni
 ### Lookup Tools
 - lei_lookup: Get full details for a specific LEI code
 - validate_lei: Check if an LEI is valid and active
+- batch_lei_lookup: Look up several LEI codes in one request (max 100)
 
 ### Search Tools
 - search_entity: Find companies by name (fuzzy matching)
@@ -136,6 +137,11 @@ The Legal Entity Identifier (LEI) is a 20-character, alpha-numeric code that uni
 
 ### Relationship Tools
 - get_relationships: Get corporate ownership (parent/child entities)
+- get_reporting_exceptions: Explain why parent data is missing for an entity
+
+### LEI Issuer Tools
+- get_lei_issuer: Get details for one LEI issuer (LOU) by ID
+- list_lei_issuers: List LEI issuers (LOUs) worldwide
 
 ### Utility Tools
 - autocomplete: Entity name suggestions

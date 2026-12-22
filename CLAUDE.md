@@ -4,7 +4,7 @@ Import @README.md
 
 ## Build & Test
 ```bash
-make check              # Lint + tests
+make check              # deps download, gofmt -w (rewrites files), vet, lint, tests
 go test ./...           # Run tests
 go build .              # Build binary
 ```

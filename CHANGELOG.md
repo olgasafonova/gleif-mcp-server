@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The server instructions list all 12 tools. `batch_lei_lookup`, `get_reporting_exceptions`, `get_lei_issuer` and `list_lei_issuers` were missing from the quick reference.
+- `list_lei_issuers` description no longer promises "all issuers". It states the `limit` default of 100, the `truncated` flag, and the fields GLEIF's issuer list carries (ID, LEI, name, website).
+
 ### Fixed
 - All 12 tools now send `openWorldHint: true` explicitly. The 0.7.0 entry listed OpenWorldHint, but `buildTool` never emitted it. A new test asserts the annotations clients receive from `tools/list`.
 
