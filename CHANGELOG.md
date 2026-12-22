@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The server instructions list all 12 tools. `batch_lei_lookup`, `get_reporting_exceptions`, `get_lei_issuer` and `list_lei_issuers` were missing from the quick reference.
+
 ### Fixed
 - All 12 tools now send `openWorldHint: true` explicitly. The 0.7.0 entry listed OpenWorldHint, but `buildTool` never emitted it. A new test asserts the annotations clients receive from `tools/list`.
 
