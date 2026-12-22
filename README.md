@@ -469,8 +469,8 @@ For developers who want the specifics:
 
 | Setting | Value |
 |---------|-------|
-| Cache duration | 15 minutes |
-| Cache capacity | 1000 entities, 500 searches |
+| Cache duration | LEI records 1 hour, validation results 24 hours, searches 10 minutes, autocomplete 5 minutes |
+| Cache capacity | 10,000 LEI records, 5,000 searches, 2,500 validation results, 2,500 autocomplete results |
 | Rate limit | 50 req/min (GLEIF allows 60) |
 | Retry strategy | 3 attempts with exponential backoff |
 | Connection pool | 100 max idle, 10 per host |
