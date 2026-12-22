@@ -74,7 +74,7 @@ chmod +x gleif-mcp-server-darwin-arm64
 
 ### Build from Source
 
-Requires Go 1.25+:
+Requires Go 1.26+:
 
 ```bash
 git clone https://github.com/olgasafonova/gleif-mcp-server.git
@@ -448,16 +448,20 @@ Example error response:
 gleif-mcp-server/
 ├── main.go                 # Entry point, MCP server setup
 ├── internal/gleif/
-│   ├── client.go          # GLEIF API client with caching & rate limiting
-│   ├── client_test.go     # Client and validation tests
+│   ├── client.go          # GLEIF API client: rate limiting, retries, caching
+│   ├── client_*.go        # API calls by area: lookup, search, relationships, validate
 │   ├── cache.go           # LRU cache with TTL
+│   ├── identifiers.go     # LEI, BIC, ISIN and issuer ID parsing
 │   ├── types.go           # Data structures for API responses
 │   └── errors.go          # Structured error types
 └── tools/
-    ├── definitions.go     # Tool metadata and parameter specs
-    ├── handlers.go        # MCP tool implementations
-    └── handlers_test.go   # Handler tests with mock server
+    ├── definitions.go     # Tool metadata (AllTools): name, title, description, hints
+    ├── args.go            # Typed argument and result structs; the schemas come from these
+    ├── registry.go        # Registers every tool with the server
+    └── handlers.go        # MCP tool implementations
 ```
+
+Tests sit next to the code as `*_test.go`.
 
 ### Technical Details
 
