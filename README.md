@@ -283,7 +283,7 @@ Add to `~/.antigravity/mcp.json`:
 | Tool | Description | Parameters |
 |------|-------------|------------|
 | `get_lei_issuer` | Get details about an LOU | `issuer_id` (required): LOU identifier |
-| `list_lei_issuers` | List all LOUs worldwide | None |
+| `list_lei_issuers` | List LOUs worldwide | `limit` (optional): max issuers, default 100 |
 
 ### Compliance Tools
 

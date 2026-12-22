@@ -153,7 +153,7 @@ FAILS WHEN: LEI format invalid (must be 20 alphanumeric chars), no relationships
 		ReadOnly:    true,
 		Idempotent:  true,
 		OpenWorld:   true,
-		Description: `List all LEI issuers (Local Operating Units / LOUs) worldwide. USE WHEN: "show all LOUs", "which organizations issue LEIs?", "LEI issuer directory". Returns all issuers with name, country, status, and sponsored LEI count. For one specific issuer, use get_lei_issuer.`,
+		Description: `List LEI issuers (Local Operating Units / LOUs) worldwide. USE WHEN: "show all LOUs", "which organizations issue LEIs?", "LEI issuer directory". Returns each issuer's ID, LEI, name and website, plus 'count', 'total' and 'truncated'. Returns up to 'limit' issuers (default 100); this tool does not page, so when 'truncated' is true raise 'limit' to get the rest. The server reads only the first page GLEIF serves (100 issuers), so a 'limit' above 100 returns no more. For one specific issuer, use get_lei_issuer.`,
 	},
 
 	// =========================================================================
