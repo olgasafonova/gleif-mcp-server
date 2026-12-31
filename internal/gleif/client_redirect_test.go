@@ -23,9 +23,9 @@ import (
 // target. This test verifies the attacker server (stand-in for an
 // internal IP) is never hit.
 func TestAPIClientRefusesRedirectToInternalIP(t *testing.T) {
-	var attackerHits int32
+	var attackerHits atomic.Int32
 	attacker := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		atomic.AddInt32(&attackerHits, 1)
+		attackerHits.Add(1)
 		w.WriteHeader(http.StatusOK)
 	}))
 	defer attacker.Close()
@@ -45,7 +45,7 @@ func TestAPIClientRefusesRedirectToInternalIP(t *testing.T) {
 		t.Fatal("expected error from 302 (redirect refused), got nil")
 	}
 
-	if hits := atomic.LoadInt32(&attackerHits); hits != 0 {
+	if hits := attackerHits.Load(); hits != 0 {
 		t.Errorf("SSRF regression: attacker server was hit %d times; CheckRedirect should have refused the redirect", hits)
 	}
 

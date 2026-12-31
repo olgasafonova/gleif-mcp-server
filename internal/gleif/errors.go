@@ -121,8 +121,7 @@ func NewNetworkError(err error) *APIError {
 
 // IsRetryable checks if an error can be retried.
 func IsRetryable(err error) bool {
-	var apiErr *APIError
-	if errors.As(err, &apiErr) {
+	if apiErr, ok := errors.AsType[*APIError](err); ok {
 		return apiErr.Retryable
 	}
 	return false
