@@ -6,19 +6,44 @@ run:
 linters:
   default: none
   enable:
+    - bodyclose
+    - dupl
     - errcheck
+    - gocognit
     - gosec
     - govet
     - ineffassign
+    - perfsprint
+    - revive
     - staticcheck
+    - unconvert
+    - unparam
     - unused
+    - wastedassign
   settings:
+    dupl:
+      threshold: 150
+    gocognit:
+      min-complexity: 15
     gosec:
       excludes:
         - G104  # Covered by errcheck
         - G101  # False positives on URL constants and test fixtures
         - G115  # Integer overflow: bounded by constants
         - G304  # File paths from config/env, not user input
+    perfsprint:  # Only text built with += in a loop
+      integer-format: false
+      error-format: false
+      string-format: false
+      bool-format: false
+      hex-format: false
+      concat-loop: true
+    revive:  # Only the control-flow rules
+      rules:
+        - name: early-return
+        - name: indent-error-flow
+        - name: superfluous-else
+        - name: unnecessary-stmt
   exclusions:
     generated: lax
     presets:
@@ -27,6 +52,16 @@ linters:
     rules:
       - path: _test\.go
         linters:
+          - bodyclose
+          - dupl
+          - gocognit
           - gosec
+          - perfsprint
+          - unparam
     paths:
       - vendor
+
+issues:
+  uniq-by-line: false
+  max-issues-per-linter: 0
+  max-same-issues: 0
